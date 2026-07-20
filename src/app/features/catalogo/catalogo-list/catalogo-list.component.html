@@ -1,0 +1,62 @@
+<section class="hero">
+  <p class="hero__eyebrow">Corte sob medida — aço, inox, bronze e alumínio</p>
+  <h1 class="hero__titulo">Escolha o material.<br />Informe a medida.<br />Veja o preço na hora.</h1>
+  <p class="hero__texto">
+    Barras redondas, quadradas, tubos e chapas. Cada item calcula o peso teórico a partir das
+    suas medidas e mostra o valor antes de você fechar o pedido.
+  </p>
+</section>
+
+<section class="filtros">
+  <div class="campo campo--busca">
+    <label for="busca">Buscar</label>
+    <input
+      id="busca"
+      type="text"
+      placeholder="ex: inox 304, tubo, chapa..."
+      [value]="busca()"
+      (input)="onBuscaChange($any($event.target).value)"
+    />
+  </div>
+
+  <div class="campo">
+    <label for="filtro-material">Material</label>
+    <select id="filtro-material" [value]="filtroMaterial()" (change)="filtroMaterial.set($any($event.target).value)">
+      <option value="todos">Todos os materiais</option>
+      @for (m of materiaisDisponiveis(); track m) {
+        <option [value]="m">{{ m }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="filtro-forma">Forma</label>
+    <select id="filtro-forma" [value]="filtroForma()" (change)="filtroForma.set($any($event.target).value)">
+      <option value="todos">Todas as formas</option>
+      @for (f of [Forma.Redondo, Forma.Quadrado, Forma.Tubo, Forma.Chapa]; track f) {
+        <option [value]="f">{{ formaLabel[f] }}</option>
+      }
+    </select>
+  </div>
+</section>
+
+<section class="grade">
+  @for (produto of produtosFiltrados(); track produto.id) {
+    <a class="card marcado" [routerLink]="['/produto', produto.id]">
+      <div class="card__topo">
+        <span class="tag tag--forma">{{ formaLabel[produto.forma] }}</span>
+        <span class="card__material">{{ produto.material }}</span>
+      </div>
+      <h3 class="card__titulo">{{ produto.nome }}</h3>
+      @if (produto.descricao) {
+        <p class="card__descricao">{{ produto.descricao }}</p>
+      }
+      <div class="card__rodape">
+        <span class="card__preco numero">R$ {{ produto.precoPorKg | number: '1.2-2' }} / kg</span>
+        <span class="card__cta">Calcular →</span>
+      </div>
+    </a>
+  } @empty {
+    <p class="vazio">Nenhum material encontrado para esse filtro. Tente outro termo de busca.</p>
+  }
+</section>

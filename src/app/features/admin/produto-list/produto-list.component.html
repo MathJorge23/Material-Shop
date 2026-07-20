@@ -1,0 +1,40 @@
+<div class="cabecalho">
+  <div>
+    <p class="eyebrow">Área administrativa</p>
+    <h1>Produtos cadastrados</h1>
+  </div>
+  <a class="btn btn--primario" routerLink="/admin/novo">+ Novo produto</a>
+</div>
+
+@if (produtoService.produtos$().length === 0) {
+  <p class="vazio">Nenhum produto cadastrado ainda.</p>
+} @else {
+  <div class="tabela">
+    <div class="tabela__linha tabela__linha--cabecalho">
+      <span>Nome</span>
+      <span>Material</span>
+      <span>Forma</span>
+      <span>Preço/kg</span>
+      <span>Status</span>
+      <span></span>
+    </div>
+
+    @for (p of produtoService.produtos$(); track p.id) {
+      <div class="tabela__linha">
+        <span class="tabela__nome">{{ p.nome }}</span>
+        <span>{{ p.material }}</span>
+        <span>{{ formaLabel[p.forma] }}</span>
+        <span class="numero">R$ {{ p.precoPorKg | number: '1.2-2' }}</span>
+        <span>
+          <span class="tag" [class.tag--ativo]="p.ativo" [class.tag--inativo]="!p.ativo">
+            {{ p.ativo ? 'Ativo' : 'Inativo' }}
+          </span>
+        </span>
+        <span class="tabela__acoes">
+          <a class="btn btn--secundario" [routerLink]="['/admin/editar', p.id]">Editar</a>
+          <button class="btn btn--perigo" (click)="remover(p.id, p.nome)">Excluir</button>
+        </span>
+      </div>
+    }
+  </div>
+}

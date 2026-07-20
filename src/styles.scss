@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  /* Token system — tema "chapa metálica / prancheta técnica" */
+  --cor-fundo: #14181d;
+  --cor-fundo-alt: #1b2027;
+  --cor-painel: #232a33;
+  --cor-painel-alt: #2b333d;
+  --cor-borda: #3a4048;
+  --cor-texto: #f4f5f0;
+  --cor-texto-suave: #c9cdd3;
+  --cor-texto-fraco: #838d99;
+  --cor-acento: #ff6a1a; /* corte a laser / metal em brasa */
+  --cor-acento-hover: #ff8442;
+  --cor-azul: #5ca8c9; /* linha de prancheta / blueprint */
+  --cor-sucesso: #5ec98a;
+  --cor-erro: #ff6161;
+
+  --fonte-display: 'Oswald', sans-serif;
+  --fonte-corpo: 'IBM Plex Sans', sans-serif;
+  --fonte-mono: 'IBM Plex Mono', monospace;
+
+  --raio: 4px;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cor-fundo);
+  background-image: linear-gradient(var(--cor-borda) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cor-borda) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+  background-position: -1px -1px;
+  color: var(--cor-texto);
+  font-family: var(--fonte-corpo);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.5em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.numero,
+input[type='number'] {
+  font-family: var(--fonte-mono);
+}
+
+/* Corner brackets — motivo recorrente inspirado em marcas de corte em desenho técnico */
+.marcado {
+  position: relative;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.marcado::before,
+.marcado::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--cor-acento);
+  border-style: solid;
+  opacity: 0.9;
+}
+
+.marcado::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.marcado::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--raio);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primario {
+  background: var(--cor-acento);
+  color: #1a1006;
+}
+
+.btn--primario:hover {
+  background: var(--cor-acento-hover);
+}
+
+.btn--secundario {
+  background: transparent;
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+.btn--secundario:hover {
+  border-color: var(--cor-azul);
+  color: var(--cor-azul);
+}
+
+.btn--perigo {
+  background: transparent;
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+.btn--perigo:hover {
+  background: rgba(255, 97, 97, 0.12);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  background: var(--cor-fundo-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 10px 12px;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--cor-azul);
+  outline-offset: 1px;
+  border-color: var(--cor-azul);
+}
+
+.campo small {
+  color: var(--cor-texto-fraco);
+  font-size: 0.75rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.tag--ativo {
+  background: rgba(94, 201, 138, 0.15);
+  color: var(--cor-sucesso);
+}
+
+.tag--inativo {
+  background: rgba(255, 97, 97, 0.15);
+  color: var(--cor-erro);
+}

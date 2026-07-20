@@ -1,0 +1,142 @@
+.voltar {
+  display: inline-block;
+  color: var(--cor-texto-fraco);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+
+  &:hover {
+    color: var(--cor-azul);
+  }
+}
+
+.nao-encontrado {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.detalhe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding-bottom: 60px;
+}
+
+.info h1 {
+  font-size: 1.9rem;
+  margin: 12px 0 6px;
+}
+
+.info__material {
+  color: var(--cor-texto-fraco);
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+}
+
+.info__descricao {
+  color: var(--cor-texto-suave);
+  margin-top: 14px;
+}
+
+.info__preco-base {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cor-azul);
+}
+
+.limites {
+  margin-top: 24px;
+  border-top: 1px dashed var(--cor-borda);
+  padding-top: 16px;
+}
+
+.limites__titulo {
+  color: var(--cor-texto-fraco);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.limites ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.calculadora {
+  background: var(--cor-painel);
+  padding: 28px;
+}
+
+.calculadora__titulo {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.calculadora__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.calculadora__form .btn {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+.calculadora__erro {
+  grid-column: 1 / -1;
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+  margin: 0 0 10px;
+}
+
+/* Readout — inspirado num paquímetro digital / certificado de qualidade */
+.readout {
+  margin-top: 24px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 20px;
+  font-family: var(--fonte-mono);
+}
+
+.readout__linha {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.readout__linha--destaque {
+  color: var(--cor-acento);
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding-top: 12px;
+}
+
+.readout__divisor {
+  border-top: 1px dashed var(--cor-borda);
+  margin: 6px 0;
+}
+
+.readout__botao {
+  width: 100%;
+  margin-top: 14px;
+  font-family: var(--fonte-corpo);
+}
+
+@media (max-width: 860px) {
+  .detalhe {
+    grid-template-columns: 1fr;
+  }
+
+  .calculadora__form {
+    grid-template-columns: 1fr;
+  }
+}

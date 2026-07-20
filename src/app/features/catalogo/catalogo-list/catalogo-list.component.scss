@@ -1,0 +1,120 @@
+.hero {
+  padding: 20px 0 36px;
+  border-bottom: 1px solid var(--cor-borda);
+  margin-bottom: 28px;
+}
+
+.hero__eyebrow {
+  font-family: var(--fonte-mono);
+  color: var(--cor-acento);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  margin-bottom: 12px;
+}
+
+.hero__titulo {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.15;
+  max-width: 700px;
+}
+
+.hero__texto {
+  max-width: 560px;
+  color: var(--cor-texto-suave);
+  margin-top: 12px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.campo--busca input {
+  font-family: var(--fonte-corpo);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.card {
+  background: var(--cor-painel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--cor-azul);
+  transform: translateY(-2px);
+}
+
+.card__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag--forma {
+  background: rgba(92, 168, 201, 0.15);
+  color: var(--cor-azul);
+}
+
+.card__material {
+  font-size: 0.78rem;
+  color: var(--cor-texto-fraco);
+  font-family: var(--fonte-mono);
+}
+
+.card__titulo {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.card__descricao {
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.card__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px dashed var(--cor-borda);
+}
+
+.card__preco {
+  color: var(--cor-texto);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.card__cta {
+  color: var(--cor-acento);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.vazio {
+  color: var(--cor-texto-fraco);
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 0;
+}
+
+@media (max-width: 760px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+}

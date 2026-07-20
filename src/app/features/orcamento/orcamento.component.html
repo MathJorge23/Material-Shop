@@ -1,0 +1,38 @@
+<h1>Seu orçamento</h1>
+
+@if (orcamentoService.itens$().length === 0) {
+  <div class="vazio">
+    <p>Você ainda não adicionou nenhum item ao orçamento.</p>
+    <a class="btn btn--primario" routerLink="/">Ver catálogo</a>
+  </div>
+} @else {
+  <div class="lista">
+    @for (item of orcamentoService.itens$(); track item.id) {
+      <div class="item marcado">
+        <div class="item__info">
+          <span class="tag tag--forma">{{ formaLabel[item.produto.forma] }}</span>
+          <h3>{{ item.produto.nome }}</h3>
+          <p class="item__medidas numero">{{ descricaoMedidas(item.dimensoes, item.produto.forma) }}</p>
+          <p class="item__peso numero">{{ item.resultado.pesoTotalKg }} kg</p>
+        </div>
+        <div class="item__preco">
+          <span class="numero">R$ {{ item.resultado.precoTotal | number: '1.2-2' }}</span>
+          <button class="btn btn--perigo" (click)="remover(item.id)">Remover</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="resumo">
+    <button class="btn btn--secundario" (click)="limpar()">Limpar orçamento</button>
+    <div class="resumo__total">
+      <span>Total estimado</span>
+      <span class="numero resumo__valor">R$ {{ orcamentoService.total() | number: '1.2-2' }}</span>
+    </div>
+  </div>
+
+  <p class="aviso">
+    Este orçamento é uma estimativa gerada automaticamente pelas medidas informadas. Para fechar o
+    pedido, entre em contato informando os itens acima.
+  </p>
+}

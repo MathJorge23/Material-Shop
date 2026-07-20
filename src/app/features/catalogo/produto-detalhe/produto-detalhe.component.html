@@ -1,0 +1,180 @@
+@if (naoEncontrado()) {
+  <div class="nao-encontrado">
+    <h2>Produto não encontrado</h2>
+    <a class="btn btn--secundario" routerLink="/">← Voltar ao catálogo</a>
+  </div>
+} @else if (produto()) {
+  @let p = produto()!;
+  <a class="voltar" routerLink="/">← Voltar ao catálogo</a>
+
+  <div class="detalhe">
+    <section class="info">
+      <span class="tag tag--forma">{{ formaLabel[p.forma] }}</span>
+      <h1>{{ p.nome }}</h1>
+      <p class="info__material">{{ p.material }} · densidade {{ p.densidade }} g/cm³</p>
+      @if (p.descricao) {
+        <p class="info__descricao">{{ p.descricao }}</p>
+      }
+      <p class="info__preco-base numero">Base: R$ {{ p.precoPorKg | number: '1.2-2' }} / kg</p>
+
+      @if (p.limites) {
+        <div class="limites">
+          <p class="limites__titulo">Faixas disponíveis</p>
+          <ul>
+            @if (p.limites.minDiametro) {
+              <li>Diâmetro: {{ p.limites.minDiametro }}mm a {{ p.limites.maxDiametro }}mm</li>
+            }
+            @if (p.limites.minLado) {
+              <li>Lado: {{ p.limites.minLado }}mm a {{ p.limites.maxLado }}mm</li>
+            }
+            @if (p.limites.minEspessura) {
+              <li>Espessura: {{ p.limites.minEspessura }}mm a {{ p.limites.maxEspessura }}mm</li>
+            }
+            @if (p.limites.minLargura) {
+              <li>Largura: {{ p.limites.minLargura }}mm a {{ p.limites.maxLargura }}mm</li>
+            }
+            @if (p.limites.minComprimentoM) {
+              <li>Comprimento: {{ p.limites.minComprimentoM }}m a {{ p.limites.maxComprimentoM }}m</li>
+            }
+          </ul>
+        </div>
+      }
+    </section>
+
+    <section class="calculadora marcado">
+      <h2 class="calculadora__titulo">Informe a medida</h2>
+
+      <form class="calculadora__form" (submit)="$event.preventDefault(); calcular()">
+        @if (campos()?.diametro) {
+          <div class="campo">
+            <label for="diametro">Diâmetro {{ p.forma === 'tubo' ? 'externo' : '' }} (mm)</label>
+            <input
+              id="diametro"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="ex: 25"
+              (input)="atualizarCampo('diametroMm', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        @if (campos()?.lado) {
+          <div class="campo">
+            <label for="lado">Lado (mm)</label>
+            <input
+              id="lado"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="ex: 25"
+              (input)="atualizarCampo('ladoMm', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        @if (campos()?.espessura) {
+          <div class="campo">
+            <label for="espessura">Espessura {{ p.forma === 'tubo' ? 'da parede' : '' }} (mm)</label>
+            <input
+              id="espessura"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="ex: 2"
+              (input)="atualizarCampo('espessuraMm', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        @if (campos()?.largura) {
+          <div class="campo">
+            <label for="largura">Largura (mm)</label>
+            <input
+              id="largura"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="ex: 1200"
+              (input)="atualizarCampo('larguraMm', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        @if (campos()?.comprimentoM) {
+          <div class="campo">
+            <label for="comprimento-m">Comprimento (m)</label>
+            <input
+              id="comprimento-m"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="ex: 6"
+              (input)="atualizarCampo('comprimentoM', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        @if (campos()?.comprimentoMm) {
+          <div class="campo">
+            <label for="comprimento-mm">Comprimento (mm)</label>
+            <input
+              id="comprimento-mm"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="ex: 3000"
+              (input)="atualizarCampo('comprimentoMm', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        <div class="campo">
+          <label for="quantidade">Quantidade (peças)</label>
+          <input
+            id="quantidade"
+            type="number"
+            min="1"
+            step="1"
+            value="1"
+            (input)="atualizarCampo('quantidade', $any($event.target).value)"
+          />
+        </div>
+
+        @if (erro()) {
+          <p class="calculadora__erro">{{ erro() }}</p>
+        }
+
+        <button class="btn btn--primario" type="submit">Calcular preço</button>
+      </form>
+
+      @if (resultado(); as r) {
+        <div class="readout">
+          <div class="readout__linha">
+            <span>Peso unitário</span>
+            <span class="numero">{{ r.pesoUnitarioKg }} kg</span>
+          </div>
+          <div class="readout__linha">
+            <span>Peso total</span>
+            <span class="numero">{{ r.pesoTotalKg }} kg</span>
+          </div>
+          <div class="readout__divisor"></div>
+          <div class="readout__linha readout__linha--destaque">
+            <span>Preço total</span>
+            <span class="numero">R$ {{ r.precoTotal | number: '1.2-2' }}</span>
+          </div>
+
+          <button class="btn btn--secundario readout__botao" (click)="adicionarAoOrcamento()">
+            {{ adicionado() ? '✓ Adicionado ao orçamento' : 'Adicionar ao orçamento' }}
+          </button>
+
+          @if (adicionado()) {
+            <button class="btn btn--primario readout__botao" (click)="irParaOrcamento()">
+              Ver orçamento →
+            </button>
+          }
+        </div>
+      }
+    </section>
+  </div>
+}

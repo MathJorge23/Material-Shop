@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="header__container">
+    <a class="header__logo" routerLink="/">
+      <span class="header__logo-icon">⚙</span>
+      Metal<span>Corte</span>
+    </a>
+
+    <nav class="header__nav">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
+      <a routerLink="/orcamento" routerLinkActive="is-active">
+        Orçamento
+        @if (qtdItensOrcamento() > 0) {
+          <span class="header__badge">{{ qtdItensOrcamento() }}</span>
+        }
+      </a>
+      <a routerLink="/admin" routerLinkActive="is-active">Área Admin</a>
+    </nav>
+  </div>
+</header>
